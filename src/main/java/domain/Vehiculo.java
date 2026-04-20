@@ -1,53 +1,65 @@
 package domain;
 
 public abstract class Vehiculo {
+
     protected String patente;
-    protected String marca;
     protected String modelo;
     protected int anio;
     protected double capacidadCarga;
     protected Sucursal sucursal;
-    private VehiculoTipo tipo;
 
-    public Vehiculo(VehiculoTipo tipo, String patente, String marca, String modelo, int anio, double capacidadCarga, Sucursal sucursal) {
+    private VehiculoTipo tipo;
+    private Marca marca;
+
+    public Vehiculo(VehiculoTipo tipo, String patente, Marca marca, String modelo, int anio, double capacidadCarga, Sucursal sucursal) {
+        this.tipo = tipo;
         this.patente = patente;
         this.marca = marca;
         this.modelo = modelo;
         this.anio = anio;
         this.capacidadCarga = capacidadCarga;
         this.sucursal = sucursal;
-        this.tipo = tipo;
     }
 
     public String getPatente() {
         return patente;
     }
-    
-    public VehiculoTipo getTipo(){
+
+    public VehiculoTipo getTipo() {
         return tipo;
     }
-    
-    public double getCapacidadCarga(){
+
+    public double getCapacidadCarga() {
         return capacidadCarga;
     }
-    
-    public int getAnio(){
+
+    public int getAnio() {
         return anio;
     }
-    
-    public String getCodigoSucursal(){
+
+    public String getCodigoSucursal() {
         return sucursal.getCodigo();
     }
-    
+
     public double calcularConsumo(double kilometros) {
         return 0;
     }
 
-    public boolean esDe(VehiculoTipo tipo){
+    public boolean esDe(VehiculoTipo tipo) {
         return this.tipo == tipo;
     }
+
+    public Marca getMarca() {
+        return marca;
+    }
+
+    public void setMarca(Marca marca) {
+        this.marca = marca;
+    }
+
     @Override
     public String toString() {
-        return marca + " " + modelo + " - Sucursal: " + sucursal.getCodigo();
+        String marcaStr = (marca != null) ? marca.toString() : "Sin marca";
+        return marcaStr + " " + modelo + " - Sucursal: " + sucursal.getCodigo();
     }
 }
