@@ -1,6 +1,5 @@
 package views;
 
-import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -34,6 +33,8 @@ public class ListarVehiculosView extends javax.swing.JFrame {
                 vehiculo.getKmARecorrer()
             });
         }
+
+        System.out.println("Vehiculos: " + vehiculos.size());
     }
 
     /**
@@ -158,11 +159,16 @@ public class ListarVehiculosView extends javax.swing.JFrame {
          TableModel table = vehiculosGrid.getModel();
          Map<String, Double> lista = new HashMap<>();
          for(int i=0;i< table.getRowCount();i++){
-             lista.put((String)table.getValueAt(i, 0), (Double)table.getValueAt(i, 7));
+
+            // Antes se tomaba la columna 7 (litros extra),
+            // lo cual generaba cálculos incorrectos.
+            // Se corrige para usar la columna 8 (km a recorrer).
+            lista.put((String)table.getValueAt(i, 0), (Double)table.getValueAt(i, 8));
+
          }
          double[] consumos = Controlador.calcularConsumos(lista);
-         totalConsumoElectricosValue.setText(String.format("%.2f%n kWh", consumos[0]));
-         totalConsumoCombustibleValue.setText(String.format("%.2f%n litros", consumos[1]));
+         totalConsumoElectricosValue.setText(String.format("%.2f kWh", consumos[0]));
+         totalConsumoCombustibleValue.setText(String.format("%.2f litros", consumos[1]));
     }//GEN-LAST:event_calcularConsumosActionPerformed
 
     /**
